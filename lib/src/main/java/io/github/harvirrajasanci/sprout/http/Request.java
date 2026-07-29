@@ -108,6 +108,10 @@ public class Request {
         String requestLine = reader.readLine();
         String[] requestParts = requestLine.split(" ");
 
+        if (requestParts.length < 3) {
+            throw new MalformedRequestException("Malformed request line: " + requestLine);
+        }
+
         // requestParts[0] = method, requestParts[1] = path, requestParts[2] = httpVersion
         HttpMethod method = HttpMethod.valueOf(requestParts[0]);
 
@@ -118,6 +122,11 @@ public class Request {
             // split on the FIRST colon only, since header values (e.g. "Host: localhost:8080")
             // can themselves contain colons
             String[] headerParts = line.split(":", 2);
+
+            if (headerParts.length < 2) {
+                throw new MalformedRequestException("Malformed header line: " + line);
+            }
+
             String headerName = headerParts[0].trim();
             String headerValue = headerParts[1].trim();
             headers.put(headerName, headerValue);
