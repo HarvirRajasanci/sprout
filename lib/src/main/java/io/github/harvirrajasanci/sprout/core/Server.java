@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
+import io.github.harvirrajasanci.sprout.http.Request;
+
 public class Server {
     private ServerSocket     serverSocket;
     private Socket           clientSocket;
@@ -33,11 +35,12 @@ public class Server {
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
 
-        String requestLine = null;
         try {
-            requestLine = reader.readLine();
-            System.out.println("Received: " + requestLine);
-        } catch (IOException i) {
+            Request request = Request.parse(reader);
+            System.out.println("Method: " + request.getMethod());
+            System.out.println("Path: " + request.getPath());
+            System.out.println("Headers: " + request.getHeaders());
+        } catch(IOException i) {
             System.out.println(i);
         }
 
