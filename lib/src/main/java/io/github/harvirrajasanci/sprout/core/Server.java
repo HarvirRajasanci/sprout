@@ -6,7 +6,6 @@ import java.net.Socket;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.net.UnknownHostException;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -27,14 +26,9 @@ public class Server {
             inputStream = new DataInputStream(clientSocket.getInputStream());
             outputStream = new DataOutputStream(clientSocket.getOutputStream());
 
-        } catch(UnknownHostException u) {
-            System.out.println(u);
-            return;
         } catch (IOException i) {
             System.out.println(i);
             return;
-        } finally {
-
         }
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
