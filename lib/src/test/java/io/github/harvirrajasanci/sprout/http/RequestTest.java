@@ -1,0 +1,21 @@
+package io.github.harvirrajasanci.sprout.http;
+
+import org.junit.jupiter.api.Test;
+import java.io.BufferedReader;
+import java.io.StringReader;
+import static org.junit.jupiter.api.Assertions.*;
+
+class RequestTest {
+
+    @Test
+    void parsesSimpleGetRequest() throws Exception {
+        String raw = "GET / HTTP/1.1\r\n\r\n";
+        BufferedReader reader = new BufferedReader(new StringReader(raw));
+
+        Request request = Request.parse(reader);
+
+        assertEquals(HttpMethod.GET, request.getMethod());
+        assertEquals("/", request.getPath());
+        assertEquals("HTTP/1.1", request.getHttpVersion());
+    }
+}
