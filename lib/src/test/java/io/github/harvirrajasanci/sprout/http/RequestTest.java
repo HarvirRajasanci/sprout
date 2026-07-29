@@ -18,4 +18,18 @@ class RequestTest {
         assertEquals("/", request.getPath());
         assertEquals("HTTP/1.1", request.getHttpVersion());
     }
+
+    @Test
+    void parsesRequestWithHeaders() throws Exception {
+        String raw = "GET /users HTTP/1.1\r\n"
+                   + "Host: localhost:8080\r\n"
+                   + "Accept: */*\r\n"
+                   + "\r\n";
+        BufferedReader reader = new BufferedReader(new StringReader(raw));
+
+        Request request = Request.parse(reader);
+
+        assertEquals("localhost:8080", request.getHeader("Host"));
+        assertEquals("*/*", request.getHeader("Accept"));
+    }
 }
