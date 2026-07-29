@@ -11,6 +11,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 import io.github.harvirrajasanci.sprout.http.Request;
+import io.github.harvirrajasanci.sprout.http.Response;
 
 public class Server {
     private ServerSocket     serverSocket;
@@ -44,9 +45,9 @@ public class Server {
             System.out.println(i);
         }
 
-        String response = "HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nHello, World!";
+        Response response = new Response().status(200).body("Hello, World!");
         try {
-            outputStream.writeBytes(response);
+            outputStream.writeBytes(response.toHttpString());
         } catch (IOException i) {
             System.out.println(i);
         }
